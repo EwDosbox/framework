@@ -13,7 +13,7 @@ private:
   float tickInterval = 0.25f;
   float accumulator = 0.0f;
   int tickCount = 0;
-  std::filesystem::path FolderPath;
+  std::filesystem::path folderPath;
 
   std::vector<std::unique_ptr<SceneObject>> pObjects;
   std::vector<std::unique_ptr<SceneObject>> pInstantiatedObjects;
@@ -35,6 +35,8 @@ public:
 
   std::vector<std::unique_ptr<SceneObject>> &GetObjects();
   std::vector<std::unique_ptr<SceneObject>> &GetInstantiatedObjects();
+
+  std::filesystem::path GetFolder();
 
   GameState GetState() const;
   void SetState(GameState new_state);

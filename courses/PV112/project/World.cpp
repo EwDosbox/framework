@@ -17,7 +17,7 @@ using namespace std;
 
 World::World(vec3 bounds, filesystem::path lecture_path) {
   this->bounds = bounds;
-  this->FolderPath = lecture_path;
+  this->folderPath = lecture_path;
 }
 
 void World::Initialize() {
@@ -28,9 +28,7 @@ void World::Initialize() {
   pPlayer->UpdateGPU();
   pPlayer->BindGPU();
 
-  filesystem::path mesh_dir = this->FolderPath / "objects";
-
-  auto ground = make_unique<SceneObject>(this, mesh_dir / "plane.obj");
+  auto ground = make_unique<SceneObject>(this, "plane");
   ground->SetPosition(bounds.x / 2.0f, 0.0f, bounds.z / 2.0f);
   ground->SetScale(bounds.x, 1.0f, bounds.z);
   Material ground_material;
@@ -39,7 +37,7 @@ void World::Initialize() {
   ground->SetMaterial(ground_material);
   pObjects.push_back(std::move(ground));
 
-  auto hero_bunny = make_unique<SceneObject>(this, mesh_dir / "bunny.obj");
+  auto hero_bunny = make_unique<SceneObject>(this, "bunny");
   hero_bunny->SetPosition(bounds.x / 2.0f, 0.0f, bounds.z / 2.0f - 3.0f);
   Material hero_material;
   hero_material.diffuse_color = vec3(0.8f, 0.2f, 0.2f);
@@ -56,7 +54,7 @@ void World::Initialize() {
     bunny_crowd_transforms.push_back(model);
   }
   auto bunny_crowd = make_unique<SceneObject>(
-      this, mesh_dir / "bunny.obj", std::move(bunny_crowd_transforms));
+      this, "bunny", std::move(bunny_crowd_transforms));
   Material crowd_material;
   crowd_material.diffuse_color = vec3(0.6f, 0.6f, 0.2f);
   bunny_crowd->SetMaterial(crowd_material);
@@ -75,6 +73,7 @@ std::vector<std::unique_ptr<SceneObject>> &World::GetInstantiatedObjects() {
 
 GameState World::GetState() const { return state; }
 void World::SetState(GameState new_state) { state = new_state; }
+filesystem::path World::GetFolder() { return this->folderPath; }
 
 void World::AdvanceTime(float dt) {
   if (state != GameState::InGame) {

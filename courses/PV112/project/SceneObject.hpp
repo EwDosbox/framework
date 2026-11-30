@@ -5,7 +5,6 @@
 
 #include <glm/glm.hpp>
 
-#include <filesystem>
 #include <memory>
 #include <string>
 #include <vector>
@@ -17,6 +16,7 @@ class SceneObject {
 private:
   World *pWorld;
   std::unique_ptr<Geometry> pMeshData;
+  std::string name;
 
   glm::vec3 position = glm::vec3();
   glm::vec3 rotation = glm::vec3();
@@ -54,12 +54,11 @@ public:
   void SetMaterial(const Material &new_material);
   void SetTexture(GLuint texture_id);
 
-  SceneObject(World *world, std::filesystem::path path_to_mesh);
-  SceneObject(World *world, std::filesystem::path path_to_mesh,
-              std::vector<glm::mat4> instances);
+  SceneObject(World *world, std::string name);
+  SceneObject(World *world, std::string name, std::vector<glm::mat4> instances);
 
-  static void InitShaders(std::filesystem::path shaders_path);
-  static void DeleteShaders();
+  void InitShaders();
+  void DeleteShaders();
 
   void Draw(const glm::vec3 &light_position);
   void DrawInstances(const glm::vec3 &light_position);

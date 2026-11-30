@@ -48,18 +48,19 @@ void SceneObject::UploadInstanceData() {
 #pragma endregion
 #pragma region Constructors and Destructors
 
-SceneObject::SceneObject(World *world, std::filesystem::path path_to_mesh)
-    : pWorld(world),
-      pMeshData(make_unique<Geometry>(Geometry::from_file(path_to_mesh))) {
+SceneObject::SceneObject(World *world, std::string name)
+    : pWorld(world), name(name),
+      pMeshData(make_unique<Geometry>(Geometry::from_file(
+          world->GetFolder() / "objects" / (name + ".obj")))) {
   isInstanced = false;
   pInstanceModels = {ComputeModelMatrix()};
   UploadInstanceData();
 }
-
-SceneObject::SceneObject(World *world, std::filesystem::path path_to_mesh,
+SceneObject::SceneObject(World *world, std::string name,
                          std::vector<glm::mat4> instances)
-    : pWorld(world),
-      pMeshData(make_unique<Geometry>(Geometry::from_file(path_to_mesh))),
+    : pWorld(world), name(name),
+      pMeshData(make_unique<Geometry>(Geometry::from_file(
+          world->GetFolder() / "objects" / (name + ".obj")))),
       pInstanceModels(std::move(instances)) {
   isInstanced = true;
   if (pInstanceModels.empty()) {
@@ -111,11 +112,12 @@ void SceneObject::SetTexture(GLuint texture_id) { this->texture = texture_id; }
 
 #pragma region Methods
 
-void SceneObject::InitShaders(filesystem::path shaders_path) {
+void SceneObject::InitShaders() {
+  filesystem::path shaders_path = this->pWorld->GetFolder() / "shaders";
   GLuint vertex_shader =
-      Utility::CompileShader(shaders_path / "object.vert", GL_VERTEX_SHADER);
-  GLuint fragment_shader =
-      Utility::CompileShader(shaders_path / "object.frag", GL_FRAGMENT_SHADER);
+      Utility::CompileShader(shaders_path / (name + ".vert"), GL_VERTEX_SHADER);
+  GLuint fragment_shader = Utility::CompileShader(
+      shaders_path / (name + ".frag"), GL_FRAGMENT_SHADER);
 
   shaderProgram = glCreateProgram();
   glAttachShader(shaderProgram, vertex_shader);

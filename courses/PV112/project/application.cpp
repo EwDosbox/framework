@@ -29,11 +29,25 @@ Application::~Application() { delete_shaders(); }
 
 #pragma region Methods
 
-void Application::delete_shaders() { SceneObject::DeleteShaders(); }
+void Application::delete_shaders() {
+  for (unique_ptr<SceneObject> &object : pForest->GetObjects()) {
+    object->DeleteShaders();
+  }
+
+  for (unique_ptr<SceneObject> &object : pForest->GetInstantiatedObjects()) {
+    object->DeleteShaders();
+  }
+}
 
 void Application::compile_shaders() {
   delete_shaders();
-  SceneObject::InitShaders(shadersPath);
+  for (unique_ptr<SceneObject> &object : pForest->GetObjects()) {
+    object->InitShaders();
+  }
+
+  for (unique_ptr<SceneObject> &object : pForest->GetInstantiatedObjects()) {
+    object->InitShaders();
+  }
 }
 
 void Application::update(float delta) { pForest->AdvanceTime(delta); }
