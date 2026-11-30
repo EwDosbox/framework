@@ -1,5 +1,6 @@
 #include "application.hpp"
 
+#include "MenuWorld.hpp"
 #include "SceneObject.hpp"
 
 #include <glm/fwd.hpp>
@@ -19,8 +20,8 @@ Application::Application(int initial_width, int initial_height,
   objectsPath = lecture_folder_path / "objects";
   shadersPath = lecture_folder_path / "shaders";
 
-  pForest = make_unique<World>(vec3(20), lecture_folder_path);
-  pForest->Initialize();
+  SetWorld(std::make_unique<MenuWorld>(vec3(20.0f), lecture_folder_path));
+  compile_shaders();
 
   compile_shaders();
 }
@@ -30,40 +31,49 @@ Application::~Application() { delete_shaders(); }
 #pragma region Methods
 
 void Application::delete_shaders() {
-  for (unique_ptr<SceneObject> &object : pForest->GetObjects()) {
+  for (unique_ptr<SceneObject> &object : pCurrentWorld->GetObjects()) {
     object->DeleteShaders();
   }
 
-  for (unique_ptr<SceneObject> &object : pForest->GetInstantiatedObjects()) {
+  for (unique_ptr<SceneObject> &object :
+       pCurrentWorld->GetInstantiatedObjects()) {
     object->DeleteShaders();
   }
 }
 
 void Application::compile_shaders() {
   delete_shaders();
-  for (unique_ptr<SceneObject> &object : pForest->GetObjects()) {
+  for (unique_ptr<SceneObject> &object : pCurrentWorld->GetObjects()) {
     object->InitShaders();
   }
 
-  for (unique_ptr<SceneObject> &object : pForest->GetInstantiatedObjects()) {
+  for (unique_ptr<SceneObject> &object :
+       pCurrentWorld->GetInstantiatedObjects()) {
     object->InitShaders();
   }
 }
 
-void Application::update(float delta) { pForest->AdvanceTime(delta); }
+void Application::update(float delta) { pCurrentWorld->AdvanceTime(delta); }
 
 void Application::render() {
   glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
   glEnable(GL_DEPTH_TEST);
 
-  vec3 light_position = pForest->GetLightPosition();
+  vec3 light_position = pCurrentWorld->GetLightPosition();
 
-  for (unique_ptr<SceneObject> &object : pForest->GetObjects()) {
+  for (unique_ptr<SceneObject> &object : pCurrentWorld->GetObjects()) {
     object->Draw(light_position);
   }
 
-  for (unique_ptr<SceneObject> &object : pForest->GetInstantiatedObjects()) {
+  for (unique_ptr<SceneObject> &object :
+       pCurrentWorld->GetInstantiatedObjects()) {
     object->DrawInstances(light_position);
+  }
+}
+void Application::SetWorld(std::unique_ptr<World> nextWorld) {
+  pCurrentWorld = std::move(nextWorld);
+  if (pCurrentWorld) {
+    pCurrentWorld->Initialize();
   }
 }
 

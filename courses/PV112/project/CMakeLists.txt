@@ -18,4 +18,11 @@ visitlab_generate_lecture(PV112 project
         Utility.hpp
         World.cpp
         World.hpp
+
+        CreditsWorld.cpp
+        CreditsWorld.hpp
+        MenuWorld.cpp
+        MenuWorld.hpp
+        ForestWorld.cpp
+        ForestWorld.hpp
 )

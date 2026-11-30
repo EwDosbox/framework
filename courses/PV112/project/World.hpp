@@ -9,7 +9,7 @@
 #include <vector>
 
 class World {
-private:
+protected:
   float tickInterval = 0.25f;
   float accumulator = 0.0f;
   int tickCount = 0;
@@ -28,7 +28,10 @@ private:
 
 public:
   World(glm::vec3 bounds, std::filesystem::path folder_path);
-  void Initialize();
+  virtual ~World() = default;
+
+  virtual void Initialize();
+  virtual void Tick(float fixed_dt);
 
   glm::vec3 GetBounds();
   glm::vec3 GetLightPosition() const;
@@ -42,6 +45,4 @@ public:
   void SetState(GameState new_state);
 
   void AdvanceTime(float dt);
-
-  void Tick(float fixed_dt);
 };

@@ -17,7 +17,7 @@ private:
   std::filesystem::path objectsPath;
   std::filesystem::path shadersPath;
 
-  std::unique_ptr<World> pForest;
+  std::unique_ptr<World> pCurrentWorld;
 
 public:
   /**
@@ -33,6 +33,7 @@ public:
 
   /** Destroys the {@link Application} and releases the allocated resources. */
   ~Application() override;
+  void SetWorld(std::unique_ptr<World> nextWorld);
 
   // ----------------------------------------------------------------------------
   // Methods
