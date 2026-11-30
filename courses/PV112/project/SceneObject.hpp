@@ -18,9 +18,9 @@ private:
   World *pWorld;
   std::unique_ptr<Geometry> pMeshData;
 
-  glm::vec3 position = vec3();
-  glm::vec3 rotation = vec3();
-  glm::vec3 scale = vec3(1);
+  glm::vec3 position = glm::vec3();
+  glm::vec3 rotation = glm::vec3();
+  glm::vec3 scale = glm::vec3(1);
 
   Material material;
   GLuint texture = 0;

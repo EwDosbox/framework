@@ -13,11 +13,11 @@
 
 class Application : public PV112Application {
 private:
-  std::filesystem::path images_path;
-  std::filesystem::path objects_path;
-  std::filesystem::path shaders_path;
+  std::filesystem::path imagesPath;
+  std::filesystem::path objectsPath;
+  std::filesystem::path shadersPath;
 
-  std::unique_ptr<World> forest;
+  std::unique_ptr<World> pForest;
 
 public:
   /**

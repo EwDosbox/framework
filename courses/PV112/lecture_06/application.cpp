@@ -52,11 +52,11 @@ Application::Application(int initial_width, int initial_height,
   glEnable(GL_CULL_FACE);
   glCullFace(GL_BACK);
 
-  images_path = lecture_folder_path / "images";
+  imagesPath = lecture_folder_path / "images";
   // Task 6.1: Initialize textures: "images/wood.jpg" and "images/rocks.jpg".
 
-  wood_texture = load_texture(images_path / "wood.jpg");
-  rock_texture = load_texture(images_path / "rocks.jpg");
+  wood_texture = load_texture(imagesPath / "wood.jpg");
+  rock_texture = load_texture(imagesPath / "rocks.jpg");
 
   compile_shaders();
 }

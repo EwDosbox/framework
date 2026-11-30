@@ -17,6 +17,9 @@
 #include <iostream>
 #include <memory>
 
+using namespace std;
+using namespace glm;
+
 #pragma region Static
 
 GLuint SceneObject::shaderProgram = 0;
@@ -73,7 +76,7 @@ vec3 SceneObject::GetRotation() { return this->rotation; }
 vec3 SceneObject::GetScale() { return this->scale; }
 
 bool SceneObject::SetPosition(vec3 newPosition) {
-  if (Utility::is_contained(newPosition, vec3(), this->pWorld->GetBounds())) {
+  if (Utility::IsContained(newPosition, vec3(), this->pWorld->GetBounds())) {
     this->position = newPosition;
     return true;
   } else {
@@ -110,17 +113,17 @@ void SceneObject::SetTexture(GLuint texture_id) { this->texture = texture_id; }
 
 void SceneObject::InitShaders(filesystem::path shaders_path) {
   GLuint vertex_shader =
-      Utility::compile_shader(shaders_path / "object.vert", GL_VERTEX_SHADER);
+      Utility::CompileShader(shaders_path / "object.vert", GL_VERTEX_SHADER);
   GLuint fragment_shader =
-      Utility::compile_shader(shaders_path / "object.frag", GL_FRAGMENT_SHADER);
+      Utility::CompileShader(shaders_path / "object.frag", GL_FRAGMENT_SHADER);
 
   shaderProgram = glCreateProgram();
   glAttachShader(shaderProgram, vertex_shader);
   glAttachShader(shaderProgram, fragment_shader);
   glLinkProgram(shaderProgram);
 
-  Utility::delete_shader(vertex_shader, shaderProgram);
-  Utility::delete_shader(fragment_shader, shaderProgram);
+  Utility::DeleteShader(vertex_shader, shaderProgram);
+  Utility::DeleteShader(fragment_shader, shaderProgram);
 
   GLint success = 0;
   glGetProgramiv(shaderProgram, GL_LINK_STATUS, &success);

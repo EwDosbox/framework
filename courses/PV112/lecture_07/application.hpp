@@ -32,7 +32,7 @@ private:
 
   Camera camera;
 
-  std::filesystem::path images_path;
+  std::filesystem::path imagesPath;
   GLuint wood_texture = 0;
   GLuint rock_texture = 0;
 

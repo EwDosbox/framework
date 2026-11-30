@@ -50,7 +50,7 @@ Application::Application(int initial_width, int initial_height,
                          std::vector<std::string> arguments)
     : PV112Application(initial_width, initial_height, arguments) {
 
-  images_path = lecture_folder_path / "images";
+  imagesPath = lecture_folder_path / "images";
 
   // Configure fixed function pipeline
   glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
@@ -64,8 +64,8 @@ Application::Application(int initial_width, int initial_height,
   glEnable(GL_CULL_FACE);
   glCullFace(GL_BACK);
 
-  wood_texture = load_texture_2d(images_path / "wood.jpg");
-  rock_texture = load_texture_2d(images_path / "rocks.jpg");
+  wood_texture = load_texture_2d(imagesPath / "wood.jpg");
+  rock_texture = load_texture_2d(imagesPath / "rocks.jpg");
 
   // --------------------------------------------------------------------------
   // Task 7.1: Create Framebuffer

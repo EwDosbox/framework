@@ -7,6 +7,7 @@
 #include <vector>
 
 using namespace std;
+using namespace glm;
 
 Application::Application(int initial_width, int initial_height,
                          vector<string> arguments)
@@ -14,12 +15,12 @@ Application::Application(int initial_width, int initial_height,
   this->width = initial_width;
   this->height = initial_height;
 
-  images_path = lecture_folder_path / "images";
-  objects_path = lecture_folder_path / "objects";
-  shaders_path = lecture_folder_path / "shaders";
+  imagesPath = lecture_folder_path / "images";
+  objectsPath = lecture_folder_path / "objects";
+  shadersPath = lecture_folder_path / "shaders";
 
-  forest = make_unique<World>(vec3(20), lecture_folder_path);
-  forest->Initialize();
+  pForest = make_unique<World>(vec3(20), lecture_folder_path);
+  pForest->Initialize();
 
   compile_shaders();
 }
@@ -32,22 +33,22 @@ void Application::delete_shaders() { SceneObject::DeleteShaders(); }
 
 void Application::compile_shaders() {
   delete_shaders();
-  SceneObject::InitShaders(shaders_path);
+  SceneObject::InitShaders(shadersPath);
 }
 
-void Application::update(float delta) { forest->advance_time(delta); }
+void Application::update(float delta) { pForest->AdvanceTime(delta); }
 
 void Application::render() {
   glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
   glEnable(GL_DEPTH_TEST);
 
-  vec3 light_position = forest->GetLightPosition();
+  vec3 light_position = pForest->GetLightPosition();
 
-  for (unique_ptr<SceneObject> &object : forest->GetObjects()) {
+  for (unique_ptr<SceneObject> &object : pForest->GetObjects()) {
     object->Draw(light_position);
   }
 
-  for (unique_ptr<SceneObject> &object : forest->GetInstantiatedObjects()) {
+  for (unique_ptr<SceneObject> &object : pForest->GetInstantiatedObjects()) {
     object->DrawInstances(light_position);
   }
 }

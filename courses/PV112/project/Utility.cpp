@@ -9,7 +9,7 @@
 using namespace glm;
 using namespace std;
 
-string Utility::load_file(filesystem::path path) {
+string Utility::LoadFile(filesystem::path path) {
   ifstream file(path);
 
   stringstream string_stream;
@@ -18,9 +18,9 @@ string Utility::load_file(filesystem::path path) {
   return string_stream.str();
 }
 
-GLuint Utility::compile_shader(filesystem::path path, GLenum type) {
+GLuint Utility::CompileShader(filesystem::path path, GLenum type) {
   GLuint shader = glCreateShader(type);
-  string source = load_file(path);
+  string source = LoadFile(path);
   // cout << source << endl;
   const char *source_char = source.data();
   glShaderSource(shader, 1, &source_char, nullptr);
@@ -29,12 +29,12 @@ GLuint Utility::compile_shader(filesystem::path path, GLenum type) {
   return shader;
 }
 
-void Utility::delete_shader(GLuint shader, GLuint program) {
+void Utility::DeleteShader(GLuint shader, GLuint program) {
   glDetachShader(program, shader);
   glDeleteShader(shader);
 }
 
-GLuint Utility::load_texture(filesystem::path file) {
+GLuint Utility::LoadTexture(filesystem::path file) {
   int width = -1, height = -1, components = -1;
   unsigned char *data = stbi_load(file.string().c_str(), &width, &height,
                                   &components, 4 /*RGBA*/);
@@ -61,16 +61,16 @@ GLuint Utility::load_texture(filesystem::path file) {
   return texture_id;
 }
 
-bool Utility::is_contained(vec3 actual, vec3 min, vec3 max) {
-  if (is_contained(actual.x, min.x, max.x) &&
-      is_contained(actual.y, min.y, max.y) &&
-      is_contained(actual.z, min.z, max.z)) {
+bool Utility::IsContained(vec3 actual, vec3 min, vec3 max) {
+  if (IsContained(actual.x, min.x, max.x) &&
+      IsContained(actual.y, min.y, max.y) &&
+      IsContained(actual.z, min.z, max.z)) {
     return true;
   } else {
     return false;
   }
 }
-bool Utility::is_contained(int actual, int min, int max) {
+bool Utility::IsContained(int actual, int min, int max) {
   if (min < actual && max > actual) {
     return true;
   } else {

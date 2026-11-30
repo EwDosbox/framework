@@ -10,10 +10,10 @@
 class Utility {
 private:
 public:
-  static std::string load_file(std::filesystem::path path);
-  static GLuint compile_shader(std::filesystem::path path, GLenum type);
-  static void delete_shader(GLuint shader, GLuint program);
-  static GLuint load_texture(std::filesystem::path file);
-  static bool is_contained(glm::vec3 actual, glm::vec3 min, glm::vec3 max);
-  static bool is_contained(int actual, int min, int max);
+  static std::string LoadFile(std::filesystem::path path);
+  static GLuint CompileShader(std::filesystem::path path, GLenum type);
+  static void DeleteShader(GLuint shader, GLuint program);
+  static GLuint LoadTexture(std::filesystem::path file);
+  static bool IsContained(glm::vec3 actual, glm::vec3 min, glm::vec3 max);
+  static bool IsContained(int actual, int min, int max);
 };
