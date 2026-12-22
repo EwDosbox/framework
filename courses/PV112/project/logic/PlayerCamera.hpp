@@ -1,11 +1,15 @@
 #pragma once
 
-#include "structs.hpp"
-
 #include "glad/glad.h"
 #include <GL/gl.h>
 #include <glm/glm.hpp>
 #include <memory>
+
+struct CameraData {
+  glm::mat4 view;
+  glm::mat4 projection;
+  glm::vec4 position;
+};
 
 class PlayerCamera {
 private:

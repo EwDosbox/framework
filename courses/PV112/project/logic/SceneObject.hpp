@@ -1,7 +1,6 @@
 #pragma once
 
 #include "geometry.hpp"
-#include "structs.hpp"
 
 #include <glm/glm.hpp>
 
@@ -10,6 +9,13 @@
 #include <vector>
 
 class World;
+
+struct Material {
+  glm::vec3 ambient_color = glm::vec3(0.1f);
+  glm::vec3 diffuse_color = glm::vec3(0.8f);
+  glm::vec3 specular_color = glm::vec3(1.0f);
+  float shininess = 32.0f;
+};
 
 class SceneObject {
 #pragma region Private

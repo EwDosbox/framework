@@ -1,5 +1,7 @@
 # To Do
 
+- [x] Make a logical file hierarchy
+
 ## SceneObject
 
 - [ ] Remake Geometry into own class
