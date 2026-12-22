@@ -11,9 +11,7 @@ void ForestWorld::Initialize() {
   pInstantiatedObjects.clear();
 
   pPlayer = make_unique<PlayerCamera>();
-  pPlayer->InitializeGPU();
-  pPlayer->UpdateGPU();
-  pPlayer->BindGPU();
+  pPlayer->Initialize();
 
   auto ground = make_unique<SceneObject>(this, "plane");
   ground->SetPosition(bounds.x / 2.0f, 0.0f, bounds.z / 2.0f);

@@ -1,37 +1,14 @@
 #include "PlayerCamera.hpp"
 
-#include "structs.hpp"
-
 #define GLFW_INCLUDE_NONE
 #include <glm/gtc/matrix_transform.hpp>
 
 #include <algorithm>
+#include <cmath>
+#include <memory>
 
 using namespace std;
 using namespace glm;
-
-void PlayerCamera::SetPosition(const vec3 &pos) { position = pos; }
-
-void PlayerCamera::MoveWorld(const vec3 &delta) { position += delta; }
-
-void PlayerCamera::MoveForward(float amount) {
-  position += GetFlatForward() * amount;
-}
-
-void PlayerCamera::MoveRight(float amount) { position += GetRight() * amount; }
-
-void PlayerCamera::SetRotation(float yaw, float pitch) {
-  yawDeg = yaw;
-  pitchDeg = std::clamp(pitch, -89.0f, 89.0f);
-}
-
-void PlayerCamera::Rotate(float delta_yaw, float delta_pitch) {
-  SetRotation(yawDeg + delta_yaw, pitchDeg + delta_pitch);
-}
-
-void PlayerCamera::TurnLeft(float dt) { Rotate(-turnSpeed * dt, 0.0f); }
-
-void PlayerCamera::TurnRight(float dt) { Rotate(turnSpeed * dt, 0.0f); }
 
 void PlayerCamera::SetSpeeds(float move, float turn) {
   moveSpeed = move;
@@ -46,47 +23,41 @@ void PlayerCamera::SetProjection(float fov_degrees, float aspect, float near_p,
   farPlane = far_p;
 }
 
-glm::vec3 PlayerCamera::GetForward() const {
+void PlayerCamera::RotateWorld(float delta_yaw, float delta_pitch) {
+  yawDeg = yawDeg + delta_yaw;
+  pitchDeg = std::clamp(pitchDeg + delta_pitch, -89.0f, 89.0f);
+}
+
+void PlayerCamera::MoveWorld(float delta) {
+  float yaw_rad = radians(yawDeg);
+  vec3 flat_forward = normalize(vec3(cos(yaw_rad), 0.0f, sin(yaw_rad)));
+  position += flat_forward * delta;
+}
+
+void PlayerCamera::Initialize() {
+  data = make_unique<CameraData>();
+
+  glCreateBuffers(1, &camUBO);
+  glNamedBufferData(camUBO, sizeof(CameraData), &data, GL_DYNAMIC_DRAW);
+  glBindBufferBase(GL_UNIFORM_BUFFER, UBOBinding, camUBO);
+  UpdateGPU();
+}
+
+void PlayerCamera::UpdateGPU() {
   float yaw_rad = radians(yawDeg);
   float pitch_rad = radians(pitchDeg);
 
-  vec3 dir;
-  dir.x = cos(yaw_rad) * cos(pitch_rad);
-  dir.y = sin(pitch_rad);
-  dir.z = sin(yaw_rad) * cos(pitch_rad);
-  return normalize(dir);
-}
+  glm::vec3 forward;
+  forward.x = cos(yaw_rad) * cos(pitch_rad);
+  forward.y = sin(pitch_rad);
+  forward.z = sin(yaw_rad) * cos(pitch_rad);
+  forward = normalize(forward);
 
-glm::vec3 PlayerCamera::GetFlatForward() const {
-  float yaw_rad = radians(yawDeg);
-  return normalize(vec3(cos(yaw_rad), 0.0f, sin(yaw_rad)));
-}
+  data->view = lookAt(position, position + forward, vec3(0.0f, 1.0f, 0.0f));
+  data->projection =
+      perspective(radians(fovDeg), aspectRatio, nearPlane, farPlane);
+  data->position = vec4(position, 1.0f);
 
-glm::vec3 PlayerCamera::GetRight() const {
-  return normalize(cross(GetFlatForward(), vec3(0.0f, 1.0f, 0.0f)));
-}
-
-glm::mat4 PlayerCamera::GetViewMatrix() const {
-  return lookAt(position, position + GetForward(), vec3(0.0f, 1.0f, 0.0f));
-}
-
-glm::mat4 PlayerCamera::GetProjectionMatrix() const {
-  return perspective(radians(fovDeg), aspectRatio, nearPlane, farPlane);
-}
-
-void PlayerCamera::InitializeGPU() {
-  glCreateBuffers(1, &camUBO);
-  glNamedBufferData(camUBO, sizeof(CameraData), nullptr, GL_DYNAMIC_DRAW);
-}
-
-void PlayerCamera::UpdateGPU() const {
-  CameraData data;
-  data.view = GetViewMatrix();
-  data.projection = GetProjectionMatrix();
-  data.position = vec4(position, 1.0f);
-  glNamedBufferSubData(camUBO, 0, sizeof(CameraData), &data);
-}
-
-void PlayerCamera::BindGPU() const {
   glBindBufferBase(GL_UNIFORM_BUFFER, UBOBinding, camUBO);
+  glNamedBufferSubData(camUBO, 0, sizeof(CameraData), &data);
 }

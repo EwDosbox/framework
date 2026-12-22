@@ -7,6 +7,7 @@
 
 #pragma once
 
+#include "InputHandler.hpp"
 #include "World.hpp"
 #include "pv112_application.hpp"
 #include <memory>
@@ -18,6 +19,7 @@ private:
   std::filesystem::path shadersPath;
 
   std::unique_ptr<World> pCurrentWorld;
+  std::unique_ptr<InputHandler> pInputHandler;
 
 public:
   /**

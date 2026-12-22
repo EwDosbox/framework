@@ -2,11 +2,12 @@
 
 #include "PlayerCamera.hpp"
 #include "SceneObject.hpp"
-#include "enums.hpp"
 
 #include <filesystem>
 #include <memory>
 #include <vector>
+
+enum class GameState { Menu, InGame, Paused, Win };
 
 class World {
 protected:

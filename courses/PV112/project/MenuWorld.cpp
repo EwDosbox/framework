@@ -11,9 +11,7 @@ void MenuWorld::Initialize() {
   pInstantiatedObjects.clear();
 
   pPlayer = make_unique<PlayerCamera>();
-  pPlayer->InitializeGPU();
-  pPlayer->UpdateGPU();
-  pPlayer->BindGPU();
+  pPlayer->Initialize();
 }
 
 void MenuWorld::Tick(float fixed_dt) { World::Tick(fixed_dt); }

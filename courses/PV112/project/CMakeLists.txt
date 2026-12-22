@@ -18,7 +18,10 @@ visitlab_generate_lecture(PV112 project
         Utility.hpp
         World.cpp
         World.hpp
-
+        
+        InputHandler.hpp
+        InputHandler.cpp
+    
         CreditsWorld.cpp
         CreditsWorld.hpp
         MenuWorld.cpp
