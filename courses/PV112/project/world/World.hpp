@@ -5,6 +5,7 @@
 
 #include <filesystem>
 #include <memory>
+#include <string>
 #include <vector>
 
 enum class GameState { Menu, InGame, Paused, Win };
@@ -28,7 +29,7 @@ protected:
   GameState state = GameState::Menu;
 
 public:
-  World(glm::vec3 bounds, std::filesystem::path folder_path);
+  World(std::filesystem::path folder_path);
   virtual ~World() = default;
 
   virtual void Initialize();
@@ -46,4 +47,5 @@ public:
   void SetState(GameState new_state);
 
   void AdvanceTime(float dt);
+  void WorldLog(const std::string &message);
 };

@@ -1,9 +1,11 @@
 #include "World.hpp"
 #include "PlayerCamera.hpp"
 #include "SceneObject.hpp"
+#include "Utility.hpp"
 #include <filesystem>
 #include <glm/fwd.hpp>
 #include <memory>
+#include <string>
 
 #define GLM_ENABLE_EXPERIMENTAL
 #include <glm/glm.hpp>
@@ -15,10 +17,7 @@
 using namespace glm;
 using namespace std;
 
-World::World(vec3 bounds, filesystem::path lecture_path) {
-  this->bounds = bounds;
-  this->folderPath = lecture_path;
-}
+World::World(filesystem::path project_path) { this->folderPath = project_path; }
 void World::Initialize() { return; }
 
 vec3 World::GetBounds() { return this->bounds; }
@@ -50,4 +49,8 @@ void World::AdvanceTime(float dt) {
 void World::Tick(float fixed_dt) {
   (void)fixed_dt;
   tickCount++;
+}
+
+void World::WorldLog(const std::string &message) {
+  Utility::Log("Tick " + to_string(tickCount) + ": " + message);
 }

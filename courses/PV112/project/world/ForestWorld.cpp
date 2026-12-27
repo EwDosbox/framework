@@ -1,11 +1,16 @@
 #include "ForestWorld.hpp"
+#include "World.hpp"
 
+#include <filesystem>
+#include <glm/ext/vector_float3.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 
 using namespace glm;
 using namespace std;
 
 void ForestWorld::Initialize() {
+  bounds = vec3(20, 20, 20);
+
   state = GameState::InGame;
   pObjects.clear();
   pInstantiatedObjects.clear();
