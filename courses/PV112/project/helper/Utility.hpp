@@ -1,3 +1,4 @@
+// Utility.hpp
 #pragma once
 
 #include "glad/glad.h"
@@ -8,7 +9,6 @@
 #include <string>
 
 class Utility {
-private:
 public:
   static std::string LoadFile(std::filesystem::path path);
   static GLuint CompileShader(std::filesystem::path path, GLenum type);
@@ -16,4 +16,6 @@ public:
   static GLuint LoadTexture(std::filesystem::path file);
   static bool IsContained(glm::vec3 actual, glm::vec3 min, glm::vec3 max);
   static bool IsContained(int actual, int min, int max);
+
+  static void Log(const std::string &message);
 };

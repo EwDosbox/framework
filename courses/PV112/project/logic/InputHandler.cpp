@@ -1,6 +1,8 @@
 #include "InputHandler.hpp"
+#include "Utility.hpp"
 
 #include <GLFW/glfw3.h>
+#include <string>
 
 using namespace std;
 
@@ -16,16 +18,37 @@ InputHandler::InputHandler() {
   };
 }
 
+void InputHandler::LogKey(int key, const std::string &state) {
+  std::string keyName = LookupKeyName(key);
+  std::string actionName = "None";
+
+  for (const auto &[action, boundKey] : actionBindings) {
+    if (boundKey == key) {
+      actionName = ActionToName(action);
+      break;
+    }
+  }
+
+  Utility::Log("key: " + keyName + " action: " + actionName +
+               " state: " + state);
+}
+
 void InputHandler::RegisterKeyStroke(int key, int action) {
   if (action == GLFW_PRESS) {
+    LogKey(key, "pressed");
+
     heldKeys.insert(key);
     pressedSinceLastCheck.insert(key);
   } else if (action == GLFW_RELEASE) {
+    LogKey(key, "released");
+
     heldKeys.erase(key);
   }
 }
 
 void InputHandler::RegisterMouseMove(double x, double y) {
+  Utility::Log("Mouse moved: " + to_string(x) + ", " + to_string(y));
+
   if (!hasLastMousePos) {
     lastMouseX = x;
     lastMouseY = y;

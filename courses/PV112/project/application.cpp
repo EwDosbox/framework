@@ -3,8 +3,10 @@
 #include "ForestWorld.hpp"
 #include "MenuWorld.hpp"
 #include "SceneObject.hpp"
+#include "Utility.hpp"
 
 #include <glm/fwd.hpp>
+#include <iostream>
 #include <memory>
 #include <vector>
 
@@ -22,16 +24,20 @@ Application::Application(int initial_width, int initial_height,
   shadersPath = lecture_folder_path / "shaders";
 
   pInputHandler = make_unique<InputHandler>();
+  SetWorld(make_unique<ForestWorld>(lecture_folder_path));
+  pCurrentWorld->WorldLog("World Loaded");
 
-  SetWorld(std::make_unique<ForestWorld>(vec3(20.0f), lecture_folder_path));
   compile_shaders();
 }
 
 Application::~Application() { delete_shaders(); }
 
 #pragma region Methods
-
 void Application::delete_shaders() {
+  if (!pCurrentWorld) {
+    return;
+  }
+
   for (unique_ptr<SceneObject> &object : pCurrentWorld->GetObjects()) {
     object->DeleteShaders();
   }
@@ -43,6 +49,10 @@ void Application::delete_shaders() {
 }
 
 void Application::compile_shaders() {
+  if (!pCurrentWorld) {
+    return;
+  }
+
   delete_shaders();
   for (unique_ptr<SceneObject> &object : pCurrentWorld->GetObjects()) {
     object->InitShaders();
@@ -54,11 +64,20 @@ void Application::compile_shaders() {
   }
 }
 
-void Application::update(float delta) { pCurrentWorld->AdvanceTime(delta); }
+void Application::update(float delta) {
+  if (!pCurrentWorld) {
+    return;
+  }
+  pCurrentWorld->AdvanceTime(delta);
+}
 
 void Application::render() {
   glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
   glEnable(GL_DEPTH_TEST);
+
+  if (!pCurrentWorld) {
+    return;
+  }
 
   vec3 light_position = pCurrentWorld->GetLightPosition();
 
@@ -71,11 +90,10 @@ void Application::render() {
     object->DrawInstances(light_position);
   }
 }
-void Application::SetWorld(std::unique_ptr<World> nextWorld) {
+
+void Application::SetWorld(unique_ptr<World> nextWorld) {
   pCurrentWorld = std::move(nextWorld);
-  if (pCurrentWorld) {
-    pCurrentWorld->Initialize();
-  }
+  pCurrentWorld->Initialize();
 }
 
 void Application::render_ui() { const float unit = ImGui::GetFontSize(); }

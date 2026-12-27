@@ -9,6 +9,9 @@
 # Generates the lecture.
 visitlab_generate_lecture(PV112 project
     EXTRA_FILES
+        enums/Action.cpp
+        enums/Action.hpp
+
         helper/Utility.cpp
         helper/Utility.hpp
 
@@ -31,11 +34,13 @@ visitlab_generate_lecture(PV112 project
 
 target_include_directories(PV112_project PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/enums
     ${CMAKE_CURRENT_SOURCE_DIR}/helper
     ${CMAKE_CURRENT_SOURCE_DIR}/logic
     ${CMAKE_CURRENT_SOURCE_DIR}/world
 )
 
+add_subdirectory(enums)
 add_subdirectory(helper)
 add_subdirectory(logic)
 add_subdirectory(world)

@@ -1,18 +1,10 @@
+#include "Action.hpp"
 #include "World.hpp"
+
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
 
-enum class Action {
-  WalkFrnt,
-  WalkBack,
-  WalkLeft,
-  WalkRght,
-
-  Interact,
-
-  Skip
-};
 class InputHandler {
 private:
   std::unordered_set<int> heldKeys;
@@ -26,6 +18,8 @@ private:
   double lastMouseY = 0.0;
   double deltaMouseX = 0.0;
   double deltaMouseY = 0.0;
+
+  void LogKey(int key, const std::string &action);
 
 public:
   InputHandler();

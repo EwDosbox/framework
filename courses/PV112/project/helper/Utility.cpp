@@ -2,6 +2,8 @@
 
 #include <cmath>
 #include <fstream>
+#include <iostream>
+#include <ostream>
 
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb_image.h>
@@ -70,6 +72,7 @@ bool Utility::IsContained(vec3 actual, vec3 min, vec3 max) {
     return false;
   }
 }
+
 bool Utility::IsContained(int actual, int min, int max) {
   if (min < actual && max > actual) {
     return true;
@@ -77,3 +80,5 @@ bool Utility::IsContained(int actual, int min, int max) {
     return false;
   }
 }
+
+void Utility::Log(const std::string &message) { cout << message << endl; }
