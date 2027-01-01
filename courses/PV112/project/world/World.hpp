@@ -12,7 +12,8 @@ enum class GameState { Menu, InGame, Paused, Win };
 
 class World {
 protected:
-  float tickInterval = 0.25f;
+  int tickFreq = 60;
+  float timeBetweenTicks = 1.0 / 60;
   float accumulator = 0.0f;
   int tickCount = 0;
   std::filesystem::path folderPath;
@@ -33,7 +34,7 @@ public:
   virtual ~World() = default;
 
   virtual void Initialize();
-  virtual void Tick(float fixed_dt);
+  virtual void Tick();
 
   glm::vec3 GetBounds();
   glm::vec3 GetLightPosition() const;

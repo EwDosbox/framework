@@ -40,15 +40,13 @@ void World::AdvanceTime(float dt) {
   }
 
   accumulator += dt;
-  while (accumulator >= tickInterval) {
-    accumulator -= tickInterval;
-    Tick(tickInterval);
+  while (accumulator >= timeBetweenTicks) {
+    accumulator -= timeBetweenTicks;
+    Tick();
   }
 }
 
-void World::Tick(float fixed_dt) {
-  (void)fixed_dt;
-  tickCount++;
+void World::Tick() { tickCount++; 
 }
 
 void World::WorldLog(const std::string &message) {
