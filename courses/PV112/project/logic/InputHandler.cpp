@@ -46,20 +46,47 @@ void InputHandler::RegisterKeyStroke(int key, int action) {
   }
 }
 
+void InputHandler::SetCursorLocked(bool locked) {
+  if (cursorLocked == locked)
+    return;
+
+  cursorLocked = locked;
+  ignoreNextMouseDelta = true;
+  deltaMouseX = 0.0;
+  deltaMouseY = 0.0;
+}
+
+void InputHandler::ResetMouseTracking() {
+  hasLastMousePos = false;
+  ignoreNextMouseDelta = true;
+  deltaMouseX = 0.0;
+  deltaMouseY = 0.0;
+}
+
 void InputHandler::RegisterMouseMove(double x, double y) {
-  Utility::Log("Mouse moved: " + to_string(x) + ", " + to_string(y));
+  if (!cursorLocked)
+    return;
 
   if (!hasLastMousePos) {
     lastMouseX = x;
     lastMouseY = y;
     hasLastMousePos = true;
+    ignoreNextMouseDelta = false;
     return;
   }
 
-  deltaMouseX += x - lastMouseX;
-  deltaMouseY += y - lastMouseY;
+  double dx = x - lastMouseX;
+  double dy = y - lastMouseY;
   lastMouseX = x;
   lastMouseY = y;
+
+  if (ignoreNextMouseDelta) {
+    ignoreNextMouseDelta = false;
+    return;
+  }
+
+  deltaMouseX += dx;
+  deltaMouseY += dy;
 }
 
 void InputHandler::RegisterMouseButton(int button, int action, int mods) {

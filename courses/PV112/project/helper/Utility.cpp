@@ -2,8 +2,10 @@
 
 #include <cmath>
 #include <fstream>
+#include <glm/ext.hpp>
 #include <iostream>
 #include <ostream>
+#include <string>
 
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb_image.h>
@@ -79,6 +81,11 @@ bool Utility::IsContained(int actual, int min, int max) {
   } else {
     return false;
   }
+}
+
+std::string Utility::ToString(glm::vec3 v) {
+  return "x: " + to_string(v.x) + " y: " + to_string(v.y) +
+         " z: " + to_string(v.z);
 }
 
 void Utility::Log(const std::string &message) { cout << message << endl; }

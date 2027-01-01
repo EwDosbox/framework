@@ -35,7 +35,6 @@ public:
 
   /** Destroys the {@link Application} and releases the allocated resources. */
   ~Application() override;
-  void SetWorld(std::unique_ptr<World> nextWorld);
 
   // ----------------------------------------------------------------------------
   // Methods
@@ -71,4 +70,7 @@ public:
 
   /** @copydoc PV112Application::on_key_pressed */
   void on_key_pressed(int key, int scancode, int action, int mods) override;
+
+  void SyncCursorMode();
+  void SetWorld(std::unique_ptr<World> nextWorld);
 };

@@ -20,19 +20,20 @@ using namespace std;
 World::World(filesystem::path project_path) { this->folderPath = project_path; }
 void World::Initialize() { return; }
 
-vec3 World::GetBounds() { return this->bounds; }
-vec3 World::GetLightPosition() const { return this->lightPosition; }
-
-std::vector<std::unique_ptr<SceneObject>> &World::GetObjects() {
-  return pObjects;
-}
-std::vector<std::unique_ptr<SceneObject>> &World::GetInstantiatedObjects() {
-  return pInstantiatedObjects;
+void World::Tick() {
+  tickCount++;
+  // WorldLog("Tick");
 }
 
-GameState World::GetState() const { return state; }
-void World::SetState(GameState new_state) { state = new_state; }
-filesystem::path World::GetFolder() { return this->folderPath; }
+void World::OnResize(int width, int height) {
+  if (height <= 0 || !pPlayer)
+    return;
+  float aspect = static_cast<float>(width) / static_cast<float>(height);
+  pPlayer->SetAspectRatio(aspect);
+  pPlayer->UpdateGPU();
+}
+
+void World::UpdatePlayer() { pPlayer->UpdateGPU(); }
 
 void World::AdvanceTime(float dt) {
   if (state != GameState::InGame) {
@@ -44,9 +45,6 @@ void World::AdvanceTime(float dt) {
     accumulator -= timeBetweenTicks;
     Tick();
   }
-}
-
-void World::Tick() { tickCount++; 
 }
 
 void World::WorldLog(const std::string &message) {

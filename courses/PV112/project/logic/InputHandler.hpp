@@ -1,9 +1,10 @@
 #include "Action.hpp"
-#include "World.hpp"
 
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
+
+class World;
 
 class InputHandler {
 private:
@@ -13,7 +14,10 @@ private:
   std::unordered_map<Action, int> actionBindings;
   std::unordered_map<int, std::string> keyDictionary;
 
+  bool cursorLocked = false;
+  bool ignoreNextMouseDelta = false;
   bool hasLastMousePos = false;
+
   double lastMouseX = 0.0;
   double lastMouseY = 0.0;
   double deltaMouseX = 0.0;
@@ -36,4 +40,8 @@ public:
 
   std::string LookupKeyName(int key) const;
   int LookupActionKey(Action action) const;
+
+  void SetCursorLocked(bool locked);
+  bool IsCursorLocked() const { return cursorLocked; }
+  void ResetMouseTracking();
 };

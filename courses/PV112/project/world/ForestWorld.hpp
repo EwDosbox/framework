@@ -8,5 +8,5 @@ public:
   using World::World;
 
   void Initialize() override;
-  void Tick(float fixed_dt) override;
+  void Tick() override;
 };

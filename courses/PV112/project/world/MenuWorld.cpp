@@ -17,4 +17,4 @@ void MenuWorld::Initialize() {
   pPlayer->Initialize();
 }
 
-void MenuWorld::Tick(float fixed_dt) { World::Tick(fixed_dt); }
+void MenuWorld::Tick() { World::Tick(); }

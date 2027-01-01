@@ -2,6 +2,7 @@
 
 #include "PlayerCamera.hpp"
 #include "SceneObject.hpp"
+#include "application.hpp"
 
 #include <filesystem>
 #include <memory>
@@ -9,19 +10,23 @@
 #include <vector>
 
 enum class GameState { Menu, InGame, Paused, Win };
+class InputHandler;
 
 class World {
 protected:
-  int tickFreq = 60;
-  float timeBetweenTicks = 1.0 / 60;
+  static inline int tickFreq = 60;
+  static inline float timeBetweenTicks = 1.0 / (tickFreq / 1000.0);
+
   float accumulator = 0.0f;
   int tickCount = 0;
+
   std::filesystem::path folderPath;
 
   std::vector<std::unique_ptr<SceneObject>> pObjects;
   std::vector<std::unique_ptr<SceneObject>> pInstantiatedObjects;
 
   std::unique_ptr<PlayerCamera> pPlayer;
+  InputHandler *pInputHandler = nullptr;
 
   glm::vec3 bounds;
 
@@ -35,17 +40,23 @@ public:
 
   virtual void Initialize();
   virtual void Tick();
+  virtual void OnResize(int width, int height);
 
-  glm::vec3 GetBounds();
-  glm::vec3 GetLightPosition() const;
+  glm::vec3 GetBounds() { return bounds; }
+  glm::vec3 GetLightPosition() const { return lightPosition; }
+  std::vector<std::unique_ptr<SceneObject>> &GetObjects() { return pObjects; }
+  std::vector<std::unique_ptr<SceneObject>> &GetInstantiatedObjects() {
+    return pInstantiatedObjects;
+  }
+  std::filesystem::path GetFolder() { return folderPath; }
+  GameState GetState() const { return state; };
 
-  std::vector<std::unique_ptr<SceneObject>> &GetObjects();
-  std::vector<std::unique_ptr<SceneObject>> &GetInstantiatedObjects();
+  void SetState(GameState new_state) { state = new_state; }
+  void SetInputHandler(InputHandler *inputHandler) {
+    pInputHandler = inputHandler;
+  }
 
-  std::filesystem::path GetFolder();
-
-  GameState GetState() const;
-  void SetState(GameState new_state);
+  void UpdatePlayer();
 
   void AdvanceTime(float dt);
   void WorldLog(const std::string &message);

@@ -17,4 +17,4 @@ void CreditsWorld::Initialize() {
   pPlayer->Initialize();
 }
 
-void CreditsWorld::Tick(float fixed_dt) { World::Tick(fixed_dt); }
+void CreditsWorld::Tick() { World::Tick(); }

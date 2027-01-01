@@ -1,9 +1,11 @@
 #include "ForestWorld.hpp"
+#include "Utility.hpp"
 #include "World.hpp"
 
 #include <filesystem>
 #include <glm/ext/vector_float3.hpp>
 #include <glm/gtc/matrix_transform.hpp>
+#include <string>
 
 using namespace glm;
 using namespace std;
@@ -51,4 +53,34 @@ void ForestWorld::Initialize() {
   pInstantiatedObjects.push_back(std::move(bunny_crowd));
 }
 
-void ForestWorld::Tick(float fixed_dt) { World::Tick(fixed_dt); }
+void ForestWorld::Tick() {
+  World::Tick();
+
+  if (!pInputHandler || !pPlayer)
+    return;
+
+  double dx = 0.0, dy = 0.0;
+  pInputHandler->ConsumeMouseDelta(dx, dy);
+  pPlayer->RotateWorld(dx, dy);
+
+  vec3 wishDir(0.0f);
+  if (pInputHandler->IsKeyHeld(Action::WalkFrnt))
+    wishDir.z -= 1.0f;
+  if (pInputHandler->IsKeyHeld(Action::WalkBack))
+    wishDir.z += 1.0f;
+  if (pInputHandler->IsKeyHeld(Action::WalkLeft))
+    wishDir.x -= 1.0f;
+  if (pInputHandler->IsKeyHeld(Action::WalkRght))
+    wishDir.x += 1.0f;
+
+  pPlayer->MoveWorld(wishDir, timeBetweenTicks);
+
+  WorldLog(Utility::ToString(pPlayer->GetPosition()));
+
+  if (pInputHandler->WasActionPressedSinceLastCheck(Action::Interact)) {
+    WorldLog("Interact");
+  }
+  if (pInputHandler->WasActionPressedSinceLastCheck(Action::Skip)) {
+    SetState(GameState::Paused);
+  }
+}
