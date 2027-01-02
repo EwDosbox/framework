@@ -125,17 +125,21 @@ void Application::on_resize(int width, int height) {
 }
 
 void Application::on_mouse_move(double x, double y) {
-  if (!ImGui::GetIO().WantCaptureMouse && pCurrentWorld && pInputHandler) {
+  if (ImGui::GetIO().WantCaptureMouse || !pCurrentWorld || !pInputHandler)
+    return;
+  if (pCurrentWorld->GetState() == GameState::InGame) {
     pInputHandler->RegisterMouseMove(x, y);
+    return;
   }
-
   // camera.on_mouse_move(x, y);
 }
 void Application::on_mouse_button(int button, int action, int mods) {
-  if (!ImGui::GetIO().WantCaptureMouse && pCurrentWorld) {
+  if (ImGui::GetIO().WantCaptureMouse || !pCurrentWorld || !pInputHandler)
+    return;
+  if (pCurrentWorld->GetState() == GameState::InGame) {
     pInputHandler->RegisterMouseButton(button, action, mods);
+    return;
   }
-
   // camera.on_mouse_button(button, action, mods);
 }
 void Application::on_key_pressed(int key, int scancode, int action, int mods) {

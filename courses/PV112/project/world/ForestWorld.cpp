@@ -1,6 +1,7 @@
 #include "ForestWorld.hpp"
+
+#include "PlayerCamera.hpp"
 #include "Utility.hpp"
-#include "World.hpp"
 
 #include <filesystem>
 #include <glm/ext/vector_float3.hpp>
@@ -17,7 +18,7 @@ void ForestWorld::Initialize() {
   pObjects.clear();
   pInstantiatedObjects.clear();
 
-  pPlayer = make_unique<PlayerCamera>();
+  pPlayer = make_unique<PlayerCamera>(this);
   pPlayer->Initialize();
 
   Material ground_material;

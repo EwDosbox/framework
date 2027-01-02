@@ -1,10 +1,10 @@
 #include "World.hpp"
-#include "PlayerCamera.hpp"
-#include "SceneObject.hpp"
+
+#include "InputHandler.hpp"
 #include "Utility.hpp"
+
 #include <filesystem>
 #include <glm/fwd.hpp>
-#include <memory>
 #include <string>
 
 #define GLM_ENABLE_EXPERIMENTAL
@@ -17,7 +17,9 @@
 using namespace glm;
 using namespace std;
 
-World::World(filesystem::path project_path) { this->folderPath = project_path; }
+World::World(filesystem::path project_path) : folderPath(project_path) {
+  pPlayer = make_unique<PlayerCamera>(this);
+}
 void World::Initialize() { return; }
 
 void World::Tick() {

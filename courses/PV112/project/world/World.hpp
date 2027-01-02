@@ -2,7 +2,6 @@
 
 #include "PlayerCamera.hpp"
 #include "SceneObject.hpp"
-#include "application.hpp"
 
 #include <filesystem>
 #include <memory>
@@ -25,11 +24,10 @@ protected:
   std::vector<std::unique_ptr<SceneObject>> pObjects;
   std::vector<std::unique_ptr<SceneObject>> pInstantiatedObjects;
 
-  std::unique_ptr<PlayerCamera> pPlayer;
+  std::unique_ptr<PlayerCamera> pPlayer = nullptr;
   InputHandler *pInputHandler = nullptr;
 
   glm::vec3 bounds;
-
   glm::vec3 lightPosition = glm::vec3(0.0f, 10.0f, 0.0f);
 
   GameState state = GameState::Menu;

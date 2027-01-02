@@ -6,6 +6,8 @@
 #include <glm/glm.hpp>
 #include <memory>
 
+class World;
+
 struct CameraData {
   glm::mat4 view;
   glm::mat4 projection;
@@ -14,7 +16,10 @@ struct CameraData {
 
 class PlayerCamera {
 private:
-  glm::vec3 position{0.0f, 0.5f, 0.0f};
+  World *world = nullptr;
+
+  static inline float eyeHeight = 0.5f;
+  glm::vec3 position{0.0f, eyeHeight, 0.0f};
   glm::vec3 velocity{0.0f};
   glm::vec3 lastMove{0.0f};
 
@@ -33,12 +38,14 @@ private:
   float aspectRatio = 16.0f / 9.0f;
 
   float nearPlane = 0.1f;
-  float farPlane = 1000000.0f;
+  float farPlane = 200.0f;
 
   GLuint camUBO = 0;
   static const GLuint UBOBinding = 0;
 
 public:
+  PlayerCamera(class World *world);
+
   void SetSpeeds(float move, float turn);
   void SetProjection(float fov_degrees, float aspect, float near_p,
                      float far_p);

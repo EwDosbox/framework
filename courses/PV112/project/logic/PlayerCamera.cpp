@@ -1,4 +1,6 @@
 #include "PlayerCamera.hpp"
+#include "World.hpp"
+
 #include <glm/fwd.hpp>
 
 #define GLFW_INCLUDE_NONE
@@ -10,6 +12,8 @@
 
 using namespace std;
 using namespace glm;
+
+PlayerCamera::PlayerCamera(class World *world) : world(world) {}
 
 void PlayerCamera::SetSpeeds(float move, float turn) {
   moveSpeed = move;
@@ -40,17 +44,20 @@ void PlayerCamera::RotateWorld(double dx, double dy) {
   if (yawDeg < -180.0f)
     yawDeg += 360.0f;
 }
+
 void PlayerCamera::MoveWorld(glm::vec3 wishDir, float dt) {
   if (dt <= 0.0f)
     return;
 
   float yaw_rad = radians(yawDeg);
   vec3 forward = normalize(vec3(cos(yaw_rad), 0.0f, sin(yaw_rad)));
-  vec3 right = normalize(cross(forward, vec3(0.0f, 1.0f, 0.0f)));
+  vec3 worldUp(0.0f, 1.0f, 0.0f);
+  vec3 right = normalize(cross(forward, worldUp));
 
   vec3 desiredDir(0.0f);
   if (length(wishDir) > 0.0001f) {
     vec3 clamped = length(wishDir) > 1.0f ? normalize(wishDir) : wishDir;
+    // wishDir.z < 0 is forward (W), wishDir.x > 0 is right (D)
     desiredDir = normalize(right * clamped.x + forward * (-clamped.z));
     lastMove = desiredDir;
   }
@@ -69,22 +76,32 @@ void PlayerCamera::MoveWorld(glm::vec3 wishDir, float dt) {
   }
 
   position += velocity * dt;
+
+  if (world) {
+    vec3 bounds = world->GetBounds();
+    position.y = eyeHeight;
+    position.x = std::clamp(position.x, -bounds.x, bounds.x);
+    position.z = std::clamp(position.z, -bounds.z, bounds.z);
+  }
 }
 
 void PlayerCamera::Initialize() {
   data = make_unique<CameraData>();
 
   glCreateBuffers(1, &camUBO);
-  glNamedBufferData(camUBO, sizeof(CameraData), &data, GL_DYNAMIC_DRAW);
+  glNamedBufferData(camUBO, sizeof(CameraData), nullptr, GL_DYNAMIC_DRAW);
   glBindBufferBase(GL_UNIFORM_BUFFER, UBOBinding, camUBO);
   UpdateGPU();
 }
 
 void PlayerCamera::UpdateGPU() {
+  if (!data)
+    return;
+
   float yaw_rad = radians(yawDeg);
   float pitch_rad = radians(pitchDeg);
 
-  glm::vec3 forward;
+  vec3 forward;
   forward.x = cos(yaw_rad) * cos(pitch_rad);
   forward.y = sin(pitch_rad);
   forward.z = sin(yaw_rad) * cos(pitch_rad);
