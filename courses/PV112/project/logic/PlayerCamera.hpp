@@ -14,7 +14,7 @@ struct CameraData {
 
 class PlayerCamera {
 private:
-  glm::vec3 position{0.0f, 0, 0};
+  glm::vec3 position{0.0f, 0.5f, 0.0f};
   glm::vec3 velocity{0.0f};
   glm::vec3 lastMove{0.0f};
 
@@ -24,7 +24,7 @@ private:
   float pitchDeg = 0.0f;
   float fovDeg = 60.0f;
 
-  float moveSpeed = 1.0f;
+  float moveSpeed = 0.15f;
   float turnSpeed = 0.12f;
 
   float accelRate = 18.0f;

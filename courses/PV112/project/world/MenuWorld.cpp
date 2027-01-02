@@ -18,3 +18,4 @@ void MenuWorld::Initialize() {
 }
 
 void MenuWorld::Tick() { World::Tick(); }
+void MenuWorld::InteractInput() { return; }

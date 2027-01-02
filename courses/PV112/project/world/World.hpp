@@ -41,6 +41,7 @@ public:
   virtual void Initialize();
   virtual void Tick();
   virtual void OnResize(int width, int height);
+  virtual void InteractInput();
 
   glm::vec3 GetBounds() { return bounds; }
   glm::vec3 GetLightPosition() const { return lightPosition; }
@@ -59,5 +60,10 @@ public:
   void UpdatePlayer();
 
   void AdvanceTime(float dt);
+
+  void MouseInputs();
+  void MoveInputs();
+  void OtherInputs();
+
   void WorldLog(const std::string &message);
 };

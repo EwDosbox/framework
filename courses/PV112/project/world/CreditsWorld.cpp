@@ -18,3 +18,4 @@ void CreditsWorld::Initialize() {
 }
 
 void CreditsWorld::Tick() { World::Tick(); }
+void CreditsWorld::InteractInput() { return; }

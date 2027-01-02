@@ -9,4 +9,5 @@ public:
 
   void Initialize() override;
   void Tick() override;
+  void InteractInput() override;
 };

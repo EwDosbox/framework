@@ -48,14 +48,6 @@ void SceneObject::UploadInstanceData() {
 #pragma endregion
 #pragma region Constructors and Destructors
 
-SceneObject::SceneObject(World *world, std::string name)
-    : pWorld(world), name(name),
-      pMeshData(make_unique<Geometry>(Geometry::from_file(
-          world->GetFolder() / "objects" / (name + ".obj")))) {
-  isInstanced = false;
-  pInstanceModels = {ComputeModelMatrix()};
-  UploadInstanceData();
-}
 SceneObject::SceneObject(World *world, std::string name,
                          std::vector<glm::mat4> instances)
     : pWorld(world), name(name),
@@ -66,6 +58,17 @@ SceneObject::SceneObject(World *world, std::string name,
   if (pInstanceModels.empty()) {
     pInstanceModels.push_back(ComputeModelMatrix());
   }
+  UploadInstanceData();
+}
+
+SceneObject::SceneObject(World *world, string name, vec3 pos, vec3 rot,
+                         vec3 sca, Material mat)
+    : pWorld(world), name(name), position(pos), rotation(rot), scale(sca),
+      material(mat), pMeshData(make_unique<Geometry>(Geometry::from_file(
+                         world->GetFolder() / "objects" / (name + ".obj")))) {
+  isInstanced = false;
+
+  pInstanceModels = {ComputeModelMatrix()};
   UploadInstanceData();
 }
 

@@ -60,7 +60,10 @@ public:
   void SetMaterial(const Material &new_material);
   void SetTexture(GLuint texture_id);
 
-  SceneObject(World *world, std::string name);
+  SceneObject(World *world, std::string name,
+              glm::vec3 position = glm::vec3{0.0f},
+              glm::vec3 rotation = glm::vec3{0.0f},
+              glm::vec3 scale = glm::vec3{1.0f}, Material mat = Material());
   SceneObject(World *world, std::string name, std::vector<glm::mat4> instances);
 
   void InitShaders();
