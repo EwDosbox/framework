@@ -12,6 +12,8 @@ visitlab_generate_lecture(PV112 project
         enums/Action.cpp
         enums/Action.hpp
 
+        helper/BRandom.cpp
+        helper/BRandom.hpp
         helper/Utility.cpp
         helper/Utility.hpp
 
